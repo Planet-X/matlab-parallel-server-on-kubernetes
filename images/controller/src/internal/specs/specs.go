@@ -353,11 +353,6 @@ func (s *SpecFactory) GetJobManagerDeploymentSpec() *appsv1.Deployment {
 	// Create pod spec
 	pod := corev1.PodSpec{
 		Containers: []corev1.Container{container},
-		SecurityContext: &corev1.PodSecurityContext{
-			RunAsUser:  &s.config.JobManagerUserID,
-			RunAsGroup: &s.config.JobManagerGroupID,
-			FSGroup:    &s.config.JobManagerGroupID,
-		},
 	}
 	s.setEnableServiceLinks(&pod)
 	pod.NodeSelector = s.config.JobManagerNodeSelector
