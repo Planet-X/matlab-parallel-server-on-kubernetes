@@ -149,16 +149,10 @@ func (s *SpecFactory) GetWorkerDeploymentSpec(w *WorkerInfo) *appsv1.Deployment 
 	}
 
 	// Create pod spec
-	var rootUserID int64 = 0 //nolint
 	pod := corev1.PodSpec{
 		Containers:                    []corev1.Container{container},
 		TerminationGracePeriodSeconds: &s.config.StopWorkerGracePeriod,
 		Hostname:                      w.HostName,
-
-		// The MJS process must run as root in order to start MATLAB processes as another user
-		SecurityContext: &corev1.PodSecurityContext{
-			RunAsUser: &rootUserID,
-		},
 	}
 	s.setEnableServiceLinks(&pod)
 	pod.NodeSelector = s.config.WorkerNodeSelector
